@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "museums": [
+    {
+      "slug": "metropolitan-museum-of-art-new-york",
+      "title": "메트로폴리탄 미술관",
+      "titleEn": "The Metropolitan Museum of Art",
+      "city": "뉴욕",
+      "country": "미국"
+    }
+  ]
+}

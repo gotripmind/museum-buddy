@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#31574c">
+  <meta name="description" content="우리 가족의 박물관 탐험. 박물관을 고르고 작품 사진, 이야기와 관찰 미션을 만나 보세요.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Museum Buddy — 우리 가족 박물관 탐험</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">박물관 목록으로 이동</a>
+  <header class="header"><a class="brand" href="/">Museum Buddy</a><span>우리 가족 박물관 탐험</span></header>
+  <main id="main">
+    <section class="intro"><p class="eyebrow">함께 보고, 발견하고, 기억해요</p><h1>오늘은 어느<br>박물관으로 갈까요?</h1><p>박물관을 고르고, 사진과 이야기를 따라 탐험해 보세요.<br>작품을 보고 미션을 찾으며 우리 가족의 속도로 걸어요.</p></section>
+    <section aria-labelledby="list-title">
+      <div class="list-heading"><h2 id="list-title">박물관 가이드</h2><p id="count" role="status">목록을 불러오는 중이에요.</p></div>
+      <div class="filters"><label>박물관 찾기<input id="search" type="search" placeholder="박물관 이름이나 도시" autocomplete="off"></label><label>지역<select id="city"><option value="">모든 지역</option></select></label></div>
+      <div id="catalog" class="cards" aria-live="polite"></div>
+      <p id="message" hidden></p>
+      <noscript><p>박물관 목록에는 JavaScript가 필요해요. <a href="/metropolitan-museum-of-art-new-york/#/guides/metropolitan-museum-of-art-new-york">Met 가이드 바로 열기</a></p></noscript>
+    </section>
+  </main>
+  <footer><strong>Museum Buddy</strong><p>가이드를 하나씩 함께 채워 가고 있어요.<br>탐험 기록은 이용 중인 브라우저에 저장돼요.</p></footer>
+</body>
+</html>

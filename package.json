@@ -1,0 +1,1 @@
+{"name":"museum-buddy-home","private":true,"type":"module","scripts":{"test":"node tests/catalog.test.js"}}
