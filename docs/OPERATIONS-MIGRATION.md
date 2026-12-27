@@ -68,3 +68,7 @@ museum-buddy 계정의 기존 두 저장소와 Pages는 기존 북마크·직접
 4. 로컬 운영 문서 커밋 검토 후 대상 main에 push하여 실제 배포 재검증. 현재 jinkimh에는 push 권한이 없어 미수행.
 5. 브라우저에서 홈→Met→상세→지도·진행 저장 검증. Cloudflare 담당 계정/zone 권한·TTL/proxy 원본 기록 확보.
 6. 필요하면 caddy failed와 기존 서버 서비스의 소유·의존 관계 별도 조사. 서비스 폐기 결정과 전역 인증 삭제는 별도 승인 대상으로 남긴다.
+
+## SSH 공개키 등록 후 연결 확인
+
+사용자가 공개키 등록 완료를 알린 뒤 전용 키로 GitHub SSH 인증을 확인했다. 응답 계정은 gotripmind이며 대상 main의 ls-remote 결과는 기존 운영 커밋 0606caf30061db7da1ad49f74fc4a3211e666136과 일치했다. 새 clone origin을 git@github.com:gotripmind/museum-buddy.git으로 전환했다. 기존 저장소 remote와 전역 SSH 설정은 변경하지 않았다. 위 등록 대기·HTTPS 유지 기록은 이전 조사 시점의 상태다. gh API 인증은 여전히 jinkimh이며 SSH 계정 전환과 별개다. 운영 문서 커밋의 push·배포 결과는 상위 migration-records/2026-12-28/change-record.json에 이어 기록한다.
