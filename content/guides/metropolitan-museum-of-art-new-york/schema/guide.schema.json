@@ -10,7 +10,6 @@
     "title":{"type":"string","minLength":1},
     "language":{"type":"string"},
     "dataChecked":{"type":"string","format":"date"},
-    "visitDate":{"type":"string","format":"date"},
     "totalMinutes":{"type":"integer","minimum":1},
     "parts":{"type":"array","minItems":1,"items":{"type":"object","required":["id","title"],"properties":{"id":{"type":"integer"},"title":{"type":"string"}}}},
     "schedule":{"type":"array","items":{"$ref":"#/$defs/block"}},
@@ -31,13 +30,8 @@
     }},
     "link":{"type":"object","properties":{
       "url":{"type":"string","format":"uri"},"reference":{"type":"string"},"title":{"type":"string"},
-      "wolUrl":{"type":"string","format":"uri","pattern":"^https://wol\\.jw\\.org/ko/wol/b/r8/lp-ko/nwtsty/"},
-      "excerpt":{"type":"string","minLength":1,"maxLength":300},
-      "excerptReference":{"type":"string","minLength":1},
-      "excerptUrl":{"type":"string","format":"uri","pattern":"^https://wol\\.jw\\.org/ko/wol/b/r8/lp-ko/nwtsty/"},
-      "excerptSource":{"type":"string","minLength":1},
-      "excerptChecked":{"type":"string","format":"date"}
-    },"required":["url"],"dependentRequired":{"excerpt":["wolUrl","excerptReference","excerptUrl","excerptSource","excerptChecked"]}},
+      "wolUrl":{"type":"string","format":"uri","pattern":"^https://wol\\.jw\\.org/ko/wol/b/r8/lp-ko/nwtsty/"}
+    },"required":["url"]},
     "object":{"type":"object","required":["title","assetId","pageUrl","imageLocalPath","imageRights"],"properties":{
       "title":{"type":"string"},
       "objectId":{"type":["integer","string"]},

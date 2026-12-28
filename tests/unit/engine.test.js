@@ -41,24 +41,24 @@ test('reject traversal and unsafe links', () => {
   for(const url of ['javascript:alert(1)','data:text/html,x','//bad','file:///etc/passwd']) assert.equal(externalUrl(url),null);
   assert.equal(externalUrl('https://www.jw.org/'),'https://www.jw.org/');
 });
-test('every scripture has a verified whole-verse WOL quote and preserves original JW link', () => {
+test('every scripture links to WOL and JW without copying the text', () => {
   const scriptures = d.stops.flatMap(s => s.scriptures);
   assert.equal(scriptures.length, 42);
   for (const s of scriptures) {
     assert.ok(s.url.startsWith('https://www.jw.org/'));
     assert.match(s.wolUrl, /^https:\/\/wol\.jw\.org\/ko\/wol\/b\/r8\/lp-ko\/nwtsty\/\d+\/\d+#v\d+-\d+-\d+-1$/);
-    assert.ok(s.excerpt && s.excerptReference && s.excerptSource && s.excerptChecked);
-    assert.ok(!s.excerpt.includes('…'), 'verses are quoted whole');
-    const [first, last = first] = s.excerptReference.split(':')[1].split('–').map(Number);
-    assert.ok(last - first <= 1);
-    assert.equal(new URL(s.wolUrl).pathname,new URL(s.excerptUrl).pathname);
+    assert.ok(!Object.keys(s).some(k => k.startsWith('excerpt')), 'link to scripture text, never copy it');
   }
+});
+test('guide data carries no age or visit date', () => {
+  assert.equal(d.visitDate, undefined);
+  assert.ok(!/\d+ ?[세살]|학년/.test(d.audience));
 });
 test('ChatGPT question names every artwork, stays short and carries no family details', () => {
   for (const s of d.stops) for (const o of s.objects) {
     const text = askText(s, o, ' 왜 만들었어요? '), url = askUrl(text);
     assert.ok(text.includes(o.title) && text.includes(o.accessionNumber) && text.endsWith('질문: 왜 만들었어요?'));
-    assert.ok(!/가윤|Eden|undefined|null/.test(askText(s, o)), text);
+    assert.ok(!/Eden|undefined|null/.test(askText(s, o)), text);
     assert.equal(new URL(url).searchParams.get('q'), text);
     assert.ok(url.length < 6000, `${s.title} ${url.length}`);
   }

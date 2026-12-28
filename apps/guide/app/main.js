@@ -387,7 +387,7 @@ function overview(d) {
   const count = pick => d.stops.reduce((n, s) => n + (s[pick]?.length || 0), 0);
   const notes = details('방문 전 확인', el('p', `${d.stops.length}개 지점 · 실제 작품 ${count('objects')}점 · 외부 비교 ${count('referenceObjects')}점`));
   (d.notes || []).forEach(n => add(notes, el('p', n)));
-  add(main, routeInfo, notes, el('p', `자료 확인 ${d.dataChecked} · 방문 계획 ${d.visitDate} · 전시실은 당일 바뀔 수 있어요.`, 'meta'));
+  add(main, routeInfo, notes, el('p', `자료 확인 ${d.dataChecked} · 전시실은 당일 바뀔 수 있어요.`, 'meta'));
 }
 function partPage(d, p) {
   const ids = course(d, mode), stops = d.stops.filter(s => s.part === p.id), extras = stops.filter(s => !ids.includes(s.stableId)), at = d.parts.indexOf(p);
@@ -450,12 +450,7 @@ function stopPage(d, stop, ids) {
   if (stop.scriptures.length) {
     const scriptures = section('성경에서 읽어 볼까?');
     stop.scriptures.forEach(s => {
-      const item = add(el('div', null, 'scripture'), link(`${s.reference} ↗`, s.wolUrl || s.url));
-      if (s.excerpt) {
-        const quote = el('blockquote', s.excerpt); quote.cite = externalUrl(s.excerptUrl || s.wolUrl) || '';
-        add(item, quote, add(el('p', null, 'credit'), link(s.excerptReference, s.excerptUrl || s.wolUrl), document.createTextNode(` · ${s.excerptSource}`)));
-      }
-      add(scriptures, item);
+      add(scriptures, add(el('div', null, 'scripture'), link(`${s.reference} ↗`, s.wolUrl || s.url)));
     });
     add(reading, scriptures);
   }

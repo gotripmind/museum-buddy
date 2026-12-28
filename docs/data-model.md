@@ -21,7 +21,7 @@
 | schemaVersion | 기존 원본 콘텐츠 스키마 1.4 |
 | packageVersion / guideId | 패키지 레이어 버전 / 가이드 고유 slug |
 | title, subtitle, museum, language, audience | 제목·대상·언어·장소 |
-| visitDate, dataChecked | 방문 계획일과 자료 확인 날짜 |
+| dataChecked | 자료 확인 날짜 |
 | parts | 3개 부분 제목·설명 |
 | schedule / compactSchedule | 전체 / 5시간 추천 코스, 배열 순서 엄수 |
 | stopOrders | 화면상의 기존 번호, 호환용 |
@@ -37,7 +37,7 @@
 - stableId: 첫 Met 소장품 고유 ID 기반 영구 지점 키. 순서 변경 시 절대로 재발급하지 않는다.
 - part, section, galleries, minutes, priority: 구역, 전시실, 소요 시간, 우선순위.
 - title, hook, historicalBackground, story, mission, missionAnswer, meaning, evidenceNote: 본문과 관찰 미션.
-- scriptures, resources: 성구·참고 링크. 빈 배열의 UI는 숨긴다.
+- scriptures, resources: 성구 위치와 공식 링크. 성경 본문은 싣지 않는다. 빈 배열의 UI는 숨긴다.
 - artistNameKo, artMovement: 화가·미술 사조.
 - objects: 실제 관람 작품 배열. 한 지점에 여러 작품이 있을 수 있다.
 - referenceObjects: 외부 비교작; 실제 지점 및 작품 수와 진행률에서 제외.

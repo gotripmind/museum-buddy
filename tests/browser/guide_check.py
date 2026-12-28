@@ -64,7 +64,7 @@ async def run():
         assert await js('document.querySelector("input[name=mode]:checked").value') == 'compactSchedule'
         await go(697970)
         assert await js('!!(document.querySelector(".stop-layout .gallery-host") && document.querySelector(".stop-layout .reading"))')
-        assert await js('document.querySelector(".scripture blockquote").textContent.includes("파라오 호브라를 그의 적들과")')
+        assert not await js('!!document.querySelector(".scripture blockquote")')
         assert await js('document.querySelector(".scripture>a").href.startsWith("https://wol.jw.org/ko/wol/b/r8/lp-ko/nwtsty/")')
         assert await js('document.querySelector(".scripture>a").target') == '_blank'
         await js('document.querySelector("#complete").click()')

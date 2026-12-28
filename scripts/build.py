@@ -46,19 +46,6 @@ def validate(module):
     require({s['order'] for s in stops} == set(range(1, len(stops) + 1)), 'Invalid display order')
     parts = {p['id'] for p in d['parts']}
     require(all(s['part'] in parts and s['galleries'] and all(k in s for k in ('historicalBackground', 'evidenceNote', 'meaning')) for s in stops), 'Missing stop content')
-    for stop in stops:
-        for scripture in stop['scriptures']:
-            if 'excerpt' not in scripture:
-                continue
-            reference = re.fullmatch(r'(.+) (\d+):(.+)', scripture['reference'])
-            quoted = re.fullmatch(r'(.+) (\d+):(\d+)(?:–(\d+))?', scripture['excerptReference'])
-            require(reference is not None and quoted is not None, 'Invalid scripture reference')
-            require(reference.groups()[:2] == quoted.groups()[:2], 'Quoted chapter mismatch')
-            ranges = [list(map(int, re.split('[–-]', r.strip()))) for r in reference[3].split(',')]
-            first, last = int(quoted[3]), int(quoted[4] or quoted[3])
-            require(any(r[0] <= first <= last <= r[-1] for r in ranges), 'Quote is outside original scripture range')
-            require(last - first <= 1, 'Quote at most two verses; link to WOL for the rest')
-            require(scripture['wolUrl'].split('#')[0] == scripture['excerptUrl'].split('#')[0], 'Scripture source URL mismatch')
     for key in ('schedule', 'compactSchedule'):
         seen = []
         for b in d[key]:
