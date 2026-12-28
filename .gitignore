@@ -1,2 +1,7 @@
+dist/
 node_modules/
 __pycache__/
+.credentials/
+.env*
+*.pem
+*_ed25519

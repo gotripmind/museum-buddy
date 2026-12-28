@@ -1,1 +1,11 @@
-{"name":"museum-buddy-home","private":true,"type":"module","scripts":{"test":"node tests/catalog.test.js"}}
+{
+  "name": "museum-buddy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "python3 scripts/validate.py",
+    "test": "node --test tests/unit/catalog.test.js tests/unit/engine.test.js && python3 -m unittest discover -s tests/unit -p 'test_*.py'",
+    "build": "python3 scripts/build.py",
+    "dev": "python3 scripts/build.py && python3 -m http.server 3002 --bind 127.0.0.1 --directory dist"
+  }
+}
