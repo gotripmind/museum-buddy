@@ -342,7 +342,7 @@ function openMap(focusStop, focusRoom) {
 }
 function renderHeader(place) {
   const stop = place === 'stop' && active.data.stops.find(s => s.stableId === current);
-  const [text, hash] = stop ? [`‹ ${partName(partOf(stop))} 목록`, partRoute(stop.part)] : place === 'part' || place === 'stop' ? ['‹ 전체 안내', route()] : ['Museum Buddy', location.hostname === 'museum-buddy.github.io' ? '/' : '#/'];
+  const [text, hash] = stop ? [`‹ ${partName(partOf(stop))} 목록`, partRoute(stop.part)] : place === 'part' || place === 'stop' ? ['‹ 전체 안내', route()] : ['Museum Buddy', '/'];
   const home = internal(text, hash); home.className = 'brand';
   const tools = el('nav', null, 'tools'); tools.setAttribute('aria-label', '도구');
   if (place !== 'home') add(tools, button('찾기', openSearch), active.entry.map ? button('지도', () => openMap()) : link('지도 ↗', active.data.museumMap));
